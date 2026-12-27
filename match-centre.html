@@ -10,6 +10,19 @@
 <label>Search teams / series<input id="searchMatches" placeholder="Search…"></label></div>
 <div class="actions"><button id="refreshMatches">Refresh matches</button><span id="lastUpdated" class="small">Loading match data…</span></div>
 </div>
+
+<section class="card crex-link-card">
+  <div class="card-title"><h2>CREX Match URL</h2><span class="chip">LINK REFERENCE</span></div>
+  <p class="small">CREX میچ کا لنک یہاں پیسٹ کریں۔ یہ لنک محفوظ ہوگا اور CREX پر کھلے گا؛ اس سے CREX کا اسکور خودکار طور پر حاصل نہیں ہوگا۔</p>
+  <div class="crex-url-row">
+    <label for="crexMatchUrl">CREX match link</label>
+    <input id="crexMatchUrl" type="url" inputmode="url" placeholder="https://crex.com/..." autocomplete="url">
+    <div class="actions"><button id="saveCrexUrl">Save CREX link</button><button id="openCrexUrl" class="ghost" disabled>Open CREX</button><button id="clearCrexUrl" class="ghost" disabled>Clear</button></div>
+  </div>
+  <p id="crexUrlStatus" class="small" aria-live="polite">No CREX link saved.</p>
+  <p class="small">اسکور فی الحال SportScore یا Manual Control سے آئے گا۔ CREX کا ڈیٹا خودکار طور پر جوڑنے کے لیے CREX کی باقاعدہ اجازت یا آفیشل API درکار ہے۔</p>
+</section>
+
 <div id="mcNotice" class="status warn">Loading matches from SportScore…</div>
 <div class="mc-layout">
 <section class="card"><div class="card-title"><h2>Matches</h2><span class="chip" id="matchCount">0 MATCHES</span></div><div id="matchList" class="match-list"><p class="small">Loading…</p></div></section>

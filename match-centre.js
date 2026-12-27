@@ -75,6 +75,40 @@ async function selectMatch(m){
  try{detail=await fetchDetail(m);renderDetail(detail,m);if(detailTimer)clearInterval(detailTimer);if(status(detail)==="live")detailTimer=setInterval(async()=>{try{detail=await fetchDetail(selected);renderDetail(detail,selected)}catch(e){}},30000)}
  catch(e){detail=m;renderDetail(m,m);$("matchDetail").innerHTML+=`<p class="small">Detailed feed unavailable (${esc(e.message)}); showing fixture summary.</p>`}
 }
+
+// CREX URL helper: stores a user-supplied CREX link as a reference only.
+// It deliberately does not scrape CREX or call undocumented/private endpoints.
+const CREX_STORAGE_KEY = "hassanCrexMatchUrl";
+function validCrexUrl(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === "https:" && (u.hostname === "crex.com" || u.hostname.endsWith(".crex.com"));
+  } catch (e) { return false; }
+}
+function refreshCrexControls() {
+  const value = localStorage.getItem(CREX_STORAGE_KEY) || "";
+  const input = $("crexMatchUrl"), open = $("openCrexUrl"), clear = $("clearCrexUrl"), statusEl = $("crexUrlStatus");
+  if (value) {
+    input.value = value; open.disabled = false; clear.disabled = false;
+    statusEl.textContent = "CREX link saved on this device. Open CREX to view the match; live score is still supplied by the selected score provider.";
+  } else {
+    open.disabled = true; clear.disabled = true; statusEl.textContent = "No CREX link saved.";
+  }
+}
+$("saveCrexUrl").addEventListener("click", () => {
+  const value = $("crexMatchUrl").value.trim();
+  if (!validCrexUrl(value)) { $("crexUrlStatus").textContent = "Please enter a valid HTTPS link from crex.com."; return; }
+  localStorage.setItem(CREX_STORAGE_KEY, value); refreshCrexControls();
+});
+$("openCrexUrl").addEventListener("click", () => {
+  const value = localStorage.getItem(CREX_STORAGE_KEY);
+  if (value && validCrexUrl(value)) window.open(value, "_blank", "noopener,noreferrer");
+});
+$("clearCrexUrl").addEventListener("click", () => {
+  localStorage.removeItem(CREX_STORAGE_KEY); $("crexMatchUrl").value = ""; refreshCrexControls();
+});
+refreshCrexControls();
+
 async function initCloud(){if(cfg.SUPABASE_URL&&cfg.SUPABASE_ANON_KEY&&window.supabase){cloud=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY)}}
 async function sendToScoreboard(){
  if(!selected||!detail)return;const s=toScoreState(detail,selected);localStorage.setItem("hassanCricketState",JSON.stringify(s));

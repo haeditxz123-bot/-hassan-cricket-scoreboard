@@ -36,3 +36,9 @@ https://haeditxz123-bot.github.io/-hassan-cricket-scoreboard/match-centre.html
 - Supabase config.js میں خالی ہے۔ اسی لیے cross-device shared admin state کے لیے اپنا Supabase URL اور anon/public key درج کرنا ہوگا، اور SQL ایک بار چلانا ہوگا۔ Service-role key کبھی نہ ڈالیں۔
 - Match-specific overlay URL Supabase کے بغیر بھی دوسرے ڈیوائس پر selected match کا score براہ راست fetch کرتا ہے۔
 - یہ third-party score feed ہے، CREX feed نہیں۔ API uptime یا ہر میچ کی completeness کی ضمانت نہیں۔
+
+نیا CREX URL فیچر:
+- Match Centre میں CREX Match URL کے خانے میں crex.com کا HTTPS میچ لنک پیسٹ کریں۔
+- Save CREX link دبانے سے لنک اسی ڈیوائس کے براؤزر میں محفوظ ہوگا۔ Open CREX سے اصل میچ کھلے گا، Clear سے لنک ہٹ جائے گا۔
+- اہم: یہ فیچر CREX لنک محفوظ/کھولتا ہے؛ CREX کے اسکور کو scrape یا خودکار طور پر نقل نہیں کرتا۔ CREX کی live data کو Admin/Overlay میں لانے کے لیے CREX کی اجازت یا آفیشل API/مجاز feed درکار ہے۔ اس وقت خودکار اسکور SportScore سے اور ضرورت پر Manual Control سے آئے گا۔
+- یہ لنک فی الحال دوسرے ڈیوائس کے ساتھ sync نہیں ہوتا؛ local browser storage میں محفوظ ہوتا ہے۔
