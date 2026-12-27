@@ -1,6 +1,5 @@
-/* Optional cloud connection.
-   Create a Supabase project, run supabase.sql, then paste the Project URL and anon/public key.
-   Leave empty for local-browser demo mode. Never paste a service_role key here. */
+/* Keep your own existing Supabase values here if you already configured them.
+   Never put a service_role key in a public website. */
 window.CRICKET_CONFIG = {
   SUPABASE_URL: "",
   SUPABASE_ANON_KEY: "",

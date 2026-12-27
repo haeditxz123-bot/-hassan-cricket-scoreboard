@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220"><title>Hassan Raza Cricket | Match Centre</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="match-centre.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head>
+<body>
+<header class="header"><div><div class="kicker">HASSAN RAZA CRICKET</div><h1>Cricket Match Centre</h1><p>International cricket · PSL · IPL · Domestic T20</p></div><nav><a href="index.html">Admin Panel</a><a href="overlay.html" target="_blank">Open Overlay ↗</a></nav></header>
+<main class="shell mc-shell">
+<div class="mc-toolbar card">
+<div class="mc-controls"><label>Competition / format<select id="competition"><option value="all">All cricket</option><option value="international">International</option><option value="test">Test</option><option value="odi">ODI</option><option value="t20i">T20 International</option><option value="psl">PSL</option><option value="ipl">IPL</option><option value="domestic">Domestic / other T20</option></select></label>
+<label>Match status<select id="matchStatus"><option value="all">All statuses</option><option value="live">Live</option><option value="upcoming">Upcoming</option><option value="finished">Completed</option></select></label>
+<label>Fixture date<input type="date" id="fixtureDate"></label>
+<label>Search teams / series<input id="searchMatches" placeholder="Search…"></label></div>
+<div class="actions"><button id="refreshMatches">Refresh matches</button><span id="lastUpdated" class="small">Loading match data…</span></div>
+</div>
+<div id="mcNotice" class="status warn">Loading matches from SportScore…</div>
+<div class="mc-layout">
+<section class="card"><div class="card-title"><h2>Matches</h2><span class="chip" id="matchCount">0 MATCHES</span></div><div id="matchList" class="match-list"><p class="small">Loading…</p></div></section>
+<aside class="card mc-detail"><div class="card-title"><h2>Selected match</h2><span class="chip green" id="detailStatus">SELECT A MATCH</span></div><div id="matchDetail" class="detail-empty">Select a match to view its score and details.</div><div class="actions"><button id="selectForScoreboard" disabled>Send to scoreboard</button><button id="copyMatchOverlay" class="ghost" disabled>Copy match overlay URL</button></div><p class="small">Selected match score refreshes automatically. The overlay URL contains the match ID, so it can fetch the same live match directly in Prism or OBS.</p></aside>
+</div>
+<footer class="mc-footer"><a href="https://sportscore.com/" target="_blank" rel="noopener">Powered by SportScore</a><span>Data availability varies by competition and match.</span></footer>
+</main><script src="match-centre.js"></script></body></html>
