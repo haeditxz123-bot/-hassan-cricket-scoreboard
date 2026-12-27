@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hassan Raza Cricket Overlay</title><link rel="stylesheet" href="style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script></head>
+<body class="overlay-page"><main class="overlay-stage"><div id="scoreboard" class="scoreboard">
+<div class="sbhead"><b id="vTitle">BIG BASH LEAGUE · T20</b><span id="vStatus">LIVE</span></div>
+<div class="teamline"><div><small id="vLabelA">BATTING</small><b id="vTeamA">BRH</b></div><div class="vs">VS</div><div><small id="vLabelB">BOWLING</small><b id="vTeamB">SYS</b></div></div>
+<div class="scoreline"><strong id="vScore">0/0</strong><span id="vOvers">(0.0 ov)</span><small id="vTarget"></small></div>
+<div class="stats"><span>CRR <b id="vCrr">0.00</b></span><span>RRR <b id="vRrr">—</b></span><span>4s <b id="vFours">0</b></span><span>6s <b id="vSixes">0</b></span></div>
+<div class="players">
+<div class="player"><img id="vStrikerPhoto" alt=""><small>STRIKER</small><b id="vStriker">Batter 1</b><span id="vStrikerStats">0 (0) · 0/0</span></div>
+<div class="player"><img id="vNonPhoto" alt=""><small>NON-STRIKER</small><b id="vNon">Batter 2</b><span id="vNonStats">0 (0) · 0/0</span></div>
+<div class="player"><img id="vBowlerPhoto" alt=""><small>BOWLING</small><b id="vBowler">Bowler</b><span id="vBowlerStats">0/0 · 0.0 ov · Econ 0.00</span></div>
+</div>
+<div class="overs"><div><small>THIS OVER</small><b id="vCurrent">· · · · · ·</b></div><div><small>PREVIOUS OVER</small><b id="vPrevious">· · · · · ·</b></div></div>
+<div class="sbfoot"><span>HASSAN RAZA CRICKET</span><span>LIVE SCOREBOARD</span></div>
+</div></main><div id="offline" class="offline">Waiting for scoreboard data…</div><script src="overlay.js"></script></body></html>
